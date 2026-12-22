@@ -1,0 +1,68 @@
+/*
+Theme Name: Ahsan Khan
+Theme URI: https://wa.me/923331257586
+Author: Ahsan Khan
+Description: Minimal, premium portfolio theme for Ahsan Khan, video ad editor. Showreel, work grid with niche filters, case studies, reviews and WhatsApp contact. Activating it creates every page and sets the home page for you.
+Version: 1.0.0
+Requires at least: 6.0
+Requires PHP: 7.4
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: ahsan-khan
+*/
+
+html{scroll-behavior:smooth}
+body{margin:0;background:#0a0a0b;color:#f2f1ec;font-family:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%}
+.screen-reader-text{border:0;clip:rect(1px,1px,1px,1px);clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-wrap:normal!important}
+.skip-link:focus{clip:auto;clip-path:none;height:auto;width:auto;z-index:100;left:16px;top:16px;background:#f2f1ec;color:#0a0a0b;padding:12px 18px;border-radius:999px;font-weight:500}
+:focus-visible{outline:2px solid #c8f560;outline-offset:3px}
+
+/* Header */
+.nl{color:#8a8a84;text-decoration:none;transition:color .25s ease}.nl:hover,.nl.on{color:#f2f1ec}
+.hc{transition:background .25s ease,color .25s ease,border-color .25s ease}.hc:hover{background:#f2f1ec;color:#0a0a0b!important;border-color:#f2f1ec!important}
+body.admin-bar header[style*="sticky"]{top:32px!important}
+@media (max-width:782px){body.admin-bar header[style*="sticky"]{top:46px!important}}
+
+/* Footer */
+.fl{color:#a3a39c;text-decoration:none;transition:color .2s ease}.fl:hover{color:#f2f1ec}
+.wa{transition:transform .25s ease}.wa:hover{transform:translateY(-2px)}
+
+/* Work grid */
+.ak-grid{display:flex;flex-direction:column;gap:24px}
+.ak-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.ak-tab{font-family:inherit;font-size:13.5px;padding:8px 16px;border-radius:999px;cursor:pointer;border:1px solid rgba(255,255,255,.12);background:transparent;color:#8a8a84;min-height:38px;transition:background .2s ease,color .2s ease}
+.ak-tab:hover{color:#f2f1ec}
+.ak-tab.on{background:#f2f1ec;color:#0a0a0b;border-color:#f2f1ec}
+.ak-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.wcard{margin:0;display:flex;flex-direction:column;gap:12px}
+.wcard[hidden]{display:none}
+.wframe{aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#151517;transition:box-shadow .35s ease}
+.wframe video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.wcard:hover .wframe{box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.wcard:hover video{transform:scale(1.05)}
+.wcard figcaption{display:flex;flex-direction:column;gap:2px}
+.wt{font-weight:400;font-size:17px;letter-spacing:-.01em}
+.wg{font-size:14px;color:#7d7d77}
+.ak-more-wrap{display:flex;justify-content:center}
+.ak-more{font-family:inherit;font-size:15px;font-weight:600;padding:14px 26px;border-radius:999px;cursor:pointer;border:1px solid rgba(255,255,255,.2);background:transparent;color:#f2f1ec;min-height:44px}
+.ak-more:hover{background:#f2f1ec;color:#0a0a0b}
+.ak-more[hidden]{display:none}
+
+/* Generic pages, posts and 404 */
+.ak-generic{max-width:760px;margin:0 auto;padding:120px 32px;font-size:18px;line-height:1.7;color:#d6d6cf}
+.ak-generic h1{font-size:clamp(40px,6vw,72px);line-height:1;letter-spacing:-.05em;font-weight:300;color:#f2f1ec;margin:0 0 32px}
+.ak-generic h2,.ak-generic h3{color:#f2f1ec;font-weight:400;letter-spacing:-.02em}
+.ak-generic a{color:#c8f560}
+.ak-generic article+article{margin-top:72px;padding-top:48px;border-top:1px solid rgba(255,255,255,.08)}
+
+@media (max-width:640px){
+  nav[aria-label="Main"]{padding:14px 20px!important}
+  nav[aria-label="Main"]>div{gap:16px!important;font-size:13px!important;order:3;width:100%;overflow-x:auto;flex-wrap:nowrap!important}
+  .ak-cards{grid-template-columns:repeat(2,1fr);gap:12px}
+  .wt{font-size:14px}.wg{font-size:12px}
+  [style*="minmax(200px,1fr)"]{grid-template-columns:repeat(2,1fr)!important;column-gap:24px}
+  [style*="minmax(200px,1fr)"]>div{padding:24px 0!important}
+  [style*="minmax(200px,1fr)"] p[style*="font-size:44px"]{font-size:32px!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
