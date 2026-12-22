@@ -161,6 +161,30 @@
     if (e.key === 'Escape') { document.querySelectorAll('.ak-dd.open').forEach(function (dd) { dd.classList.remove('open'); }); }
   });
 
+
+  /* Lead form: saves the lead to Netlify, then offers WhatsApp */
+  document.querySelectorAll('form.ak-lead').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = form.querySelector('button[type="submit"]');
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
+      var data = new URLSearchParams(new FormData(form)).toString();
+      var onNetlify = /netlify\.app$/.test(location.hostname);
+      var url = onNetlify ? '/' : 'https://ahsankhan-ugc.netlify.app/';
+      var opts = { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data };
+      if (!onNetlify) { opts.mode = 'no-cors'; }
+      var fd = new FormData(form);
+      var msg = 'Hi Ahsan, I just sent a request on your website.\nName: ' + (fd.get('name') || '') + '\nService: ' + (fd.get('service') || '') + '\nLink: ' + (fd.get('link') || '');
+      function done() {
+        form.innerHTML = '<div style="display:flex;flex-direction:column;gap:14px;padding:8px 4px">' +
+          '<p style="margin:0;font-size:26px;font-weight:300;letter-spacing:-0.02em">Got it. Thank you.</p>' +
+          '<p style="margin:0;color:#a3a39c;font-size:17px;line-height:1.55">I\'ll reply within 12 hours with your 3 new hooks and a fixed quote. Want a faster answer? Send it on WhatsApp too.</p>' +
+          '<a class="btn" style="align-self:flex-start;background:#f2f1ec;color:#0a0a0b;text-decoration:none;font-weight:500;padding:14px 24px;border-radius:999px" target="_blank" rel="noopener" href="https://wa.me/923331257586?text=' + encodeURIComponent(msg) + '">Also send on WhatsApp</a></div>';
+      }
+      fetch(url, opts).then(done, done);
+    });
+  });
+
   /* Magnetic buttons and cursor glow (desktop only) */
   if (fine && !reduce) {
     document.querySelectorAll('.btn, .hc').forEach(function (b) {
