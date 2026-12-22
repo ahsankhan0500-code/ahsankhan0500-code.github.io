@@ -146,6 +146,21 @@
     nums.forEach(function (o) { o.el._ak = o; o.el.textContent = fmt(0, o); no.observe(o.el); });
   }
 
+
+  /* Services dropdown: tap to open on touch screens */
+  document.querySelectorAll('.ak-dd').forEach(function (dd) {
+    var link = dd.querySelector('a');
+    link.addEventListener('click', function (e) {
+      if (!fine && !dd.classList.contains('open')) { e.preventDefault(); var hb = header ? header.getBoundingClientRect().bottom : 100; dd.style.setProperty('--dd-top', (hb + 8) + 'px'); dd.classList.add('open'); }
+    });
+  });
+  document.addEventListener('click', function (e) {
+    document.querySelectorAll('.ak-dd.open').forEach(function (dd) { if (!dd.contains(e.target)) { dd.classList.remove('open'); } });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { document.querySelectorAll('.ak-dd.open').forEach(function (dd) { dd.classList.remove('open'); }); }
+  });
+
   /* Magnetic buttons and cursor glow (desktop only) */
   if (fine && !reduce) {
     document.querySelectorAll('.btn, .hc').forEach(function (b) {
