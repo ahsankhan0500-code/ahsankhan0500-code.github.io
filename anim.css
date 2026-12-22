@@ -1,0 +1,50 @@
+/* Motion layer: Ahsan Khan site */
+.reveal{animation:none!important}
+.ak-progress{position:fixed;left:0;top:0;height:2px;width:100%;background:#c8f560;transform-origin:0 50%;transform:scaleX(0);z-index:9999;pointer-events:none}
+header{transition:transform .45s cubic-bezier(.2,.7,.2,1),background .3s,backdrop-filter .3s}
+header.ak-hide{transform:translateY(-110%)}
+header.ak-solid{background:rgba(10,10,11,.72)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+
+/* hero words */
+.ak-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.ak-w>span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.ak-ready .ak-w>span{transform:none}
+
+/* scroll reveal */
+.js-anim .ak-r{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.js-anim .ak-r.ak-on{opacity:1;transform:none}
+.js-anim .ak-clip{clip-path:inset(12% 6% 12% 6% round 24px);transition:clip-path 1.2s cubic-bezier(.16,1,.3,1)}
+.js-anim .ak-clip.ak-on{clip-path:inset(0 0 0 0 round 24px)}
+
+/* work cards */
+.wframe{overflow:hidden}
+.wframe video,.wframe img{transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.wcard{transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.wcard:hover{transform:translateY(-6px)}
+.wcard:hover .wframe video,.wcard:hover .wframe img{transform:scale(1.06)}
+
+/* buttons */
+.btn,.hc{transition:transform .35s cubic-bezier(.16,1,.3,1),background .25s,color .25s,box-shadow .35s!important;will-change:transform}
+.btn:hover{box-shadow:0 10px 40px -10px rgba(200,245,96,.55)}
+.link .ar,.arr{display:inline-block;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.link:hover .ar,a:hover .arr{transform:translateX(6px)}
+
+/* brand marquee */
+.ak-marquee{overflow:hidden;flex:1 1 100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ak-track{display:flex;gap:56px;width:max-content;animation:ak-mq 28s linear infinite}
+.ak-track span{white-space:nowrap}
+.ak-marquee:hover .ak-track{animation-play-state:paused}
+@keyframes ak-mq{to{transform:translateX(-50%)}}
+
+/* live dot */
+.ak-pulse{animation:ak-p 2s infinite}
+@keyframes ak-p{0%{box-shadow:0 0 0 0 rgba(200,245,96,.6)}70%{box-shadow:0 0 0 9px rgba(200,245,96,0)}100%{box-shadow:0 0 0 0 rgba(200,245,96,0)}}
+
+/* hero spotlight */
+.ak-spot{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(600px circle at var(--x,50%) var(--y,30%),rgba(200,245,96,.06),transparent 60%);transition:opacity .4s}
+
+@media (prefers-reduced-motion:reduce){
+  .ak-w>span,.js-anim .ak-r,.js-anim .ak-clip{transform:none!important;opacity:1!important;clip-path:none!important;transition:none!important}
+  .ak-track{animation:none}
+  .ak-spot{display:none}
+}
